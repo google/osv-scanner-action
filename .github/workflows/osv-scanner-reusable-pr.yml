@@ -35,6 +35,11 @@ on:
         type: boolean
         required: false
         default: true
+      upload-sarif-artifact:
+        description: "Whether to upload the SARIF results file as the `OSV Scanner SARIF file` workflow artifact"
+        type: boolean
+        required: false
+        default: true
       fail-on-vuln:
         description: "Whether to fail the action on vulnerability found"
         type: boolean
@@ -169,10 +174,10 @@ jobs:
             cat "${MATRIX_PROPERTY}new-results.json" >> "${GITHUB_OUTPUT}"
             echo "${DELIMITER}" >> "${GITHUB_OUTPUT}"
           fi
-      # Upload the results as artifacts (optional). Commenting out will disable uploads of run results in SARIF
-      # format to the repository Actions tab.
+      # Upload the results in SARIF format as an artifact on the repository Actions tab.
+      # Set `upload-sarif-artifact: false` to skip it.
       - name: "Upload artifact"
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.upload-sarif-artifact }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: OSV Scanner SARIF file

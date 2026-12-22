@@ -86,7 +86,7 @@ jobs:
           git submodule update --recursive
       - name: "Run scanner on existing code"
         id: "scan-old"
-        uses: google/osv-scanner-action/osv-scanner-action@f8f3fb0a2618b9b5c1a9f333f6134262c1b39821 # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b7e784d42d6abb3382061ad6219ec31318d506ec # v2.8.1
         env:
           GOTOOLCHAIN: auto
         continue-on-error: true
@@ -102,7 +102,7 @@ jobs:
           git submodule update --recursive
       - name: "Run scanner on new code"
         id: "scan-new"
-        uses: google/osv-scanner-action/osv-scanner-action@f8f3fb0a2618b9b5c1a9f333f6134262c1b39821 # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b7e784d42d6abb3382061ad6219ec31318d506ec # v2.8.1
         env:
           GOTOOLCHAIN: auto
         with:
@@ -140,7 +140,7 @@ jobs:
           fi
           exit "${status}"
       - name: "Run osv-scanner-reporter"
-        uses: google/osv-scanner-action/osv-reporter-action@f8f3fb0a2618b9b5c1a9f333f6134262c1b39821 # v2.8.0
+        uses: google/osv-scanner-action/osv-reporter-action@b7e784d42d6abb3382061ad6219ec31318d506ec # v2.8.1
         with:
           scan-args: |-
             --output=${{ inputs.matrix-property }}${{ inputs.results-file-name }}

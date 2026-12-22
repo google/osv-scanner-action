@@ -35,7 +35,7 @@ jobs:
       security-events: write
       # Read commit contents
       contents: read
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@912b809adc454c9ac1623da17c789be8c3da5c87" # v2.8.0
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@349feacd90023a148735a5b92b3096cc47e6e9f8" # v2.8.1
     with:
       # Example of specifying custom arguments
       scan-args: |-
@@ -51,7 +51,7 @@ jobs:
       security-events: write
       # Read commit contents
       contents: read
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@912b809adc454c9ac1623da17c789be8c3da5c87" # v2.8.0
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@349feacd90023a148735a5b92b3096cc47e6e9f8" # v2.8.1
     with:
       # Example of specifying custom arguments
       scan-args: |-

@@ -131,7 +131,7 @@ jobs:
       # environment variable.
       - name: "Export results"
         id: export
-        if: ${{ inputs.export-results }}
+        if: ${{ !cancelled() && inputs.export-results }}
         env:
           MATRIX_PROPERTY: ${{ inputs.matrix-property }}
         run: |
